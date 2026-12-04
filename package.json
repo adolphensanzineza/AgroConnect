@@ -1,0 +1,36 @@
+{
+  "name": "agroconnect",
+  "version": "1.0.0",
+  "description": "AgroConnect Smart Agricultural Management System",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "npm run build && node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "node --test",
+    "seed:admin": "node scripts/create-users.js",
+    "client:dev": "vite --config vite.config.js",
+    "build": "vite build --config vite.config.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "bootstrap": "^5.3.9",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "lucide-react": "^0.468.0",
+    "mysql2": "^3.26.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "recharts": "^3.11.3"
+  },
+  "allowScripts": {
+    "bcrypt@6.0.0": true
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14",
+    "vite": "^6.4.6"
+  }
+}
