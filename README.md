@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+
 # AgroConnect
 
 AgroConnect is a web-based agricultural management application built with React, Vite, Node.js, Express, and MySQL.
@@ -35,5 +36,3 @@ After signing in, administrators see the community overview and user-management 
 # AgroConnect
 
 >>>>>>> 712fc22270e632112bf6ee70f293e4a29d59d882
-
-
