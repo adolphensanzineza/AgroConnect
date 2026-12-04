@@ -1,10 +1,14 @@
 <<<<<<< HEAD
 
+
 # AgroConnect
+
 
 AgroConnect is a web-based agricultural management application built with React, Vite, Node.js, Express, and MySQL.
 
+
 ## Run locally
+
 
 1. Create the database and tables by running [`database/schema.sql`](./database/schema.sql) in MySQL.
 2. Set `PORT`, `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, and `JWT_SECRET` in `.env`. Use a long, private value for `JWT_SECRET`.
