@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AgroConnect
 
 AgroConnect is a web-based agricultural management application built with React, Vite, Node.js, Express, and MySQL.
@@ -29,3 +30,10 @@ Administrators can create administrator, officer, and farmer accounts from the *
 Farmers can update their farm profile and create, edit, or delete their own crop, activity, and harvest records. Administrators and officers can review farmer profiles and manage community crop, activity, production, and resource records. Farmers can view resource inventory but cannot change it; record APIs enforce role and farmer ownership on the server.
 
 After signing in, administrators see the community overview and user-management tools, farmers see their own crops and farm records, and agricultural officers see the community-wide field overview. Dashboard figures and recent records are loaded from MySQL; they are not sample values. JWT sessions are stored automatically in the browser; users sign in with their email and password and never need to paste a token.
+=======
+
+# AgroConnect
+
+>>>>>>> 712fc22270e632112bf6ee70f293e4a29d59d882
+
+
