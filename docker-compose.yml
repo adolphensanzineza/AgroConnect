@@ -61,7 +61,4 @@ volumes:
 networks:
   agroconnect-network:
     driver: bridge
-    ipam:
-      config:
-        - subnet: 192.168.65.0/24
 
