@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: agroconnect-deployment
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: agroconnect
+
+  template:
+    metadata:
+      labels:
+        app: agroconnect
+
+    spec:
+      containers:
+        - name: agroconnect
+          image: nsanzineza/agroconnect:latest
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 3101
+              protocol: TCP
+
+          envFrom:
+            - configMapRef:
+                name: agroconnect-config

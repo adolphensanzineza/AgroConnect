@@ -7,7 +7,9 @@ import {
     Users,
     Wheat,
     Boxes,
-    UserRoundPlus
+    UserRoundPlus,
+    Link2,
+    Copy
 } from "lucide-react";
 import {
     Bar,
@@ -180,6 +182,99 @@ function CreateUserDialog({ onClose, onCreated, onSignOut }) {
     );
 }
 
+function CreateInvitationDialog({ onClose, onSignOut }) {
+    const [email, setEmail] = useState("");
+    const [role, setRole] = useState("farmer");
+    const [invitationUrl, setInvitationUrl] = useState("");
+    const [error, setError] = useState("");
+    const [saving, setSaving] = useState(false);
+    const [copied, setCopied] = useState(false);
+
+    async function submit(event) {
+        event.preventDefault();
+        setError("");
+        setSaving(true);
+        try {
+            const result = await apiRequest("/api/users/invitations", {
+                token: sessionStorage.getItem("agroconnect_token"),
+                method: "POST",
+                body: JSON.stringify({ email, role })
+            });
+            setInvitationUrl(`${window.location.origin}${result.invitation.path}`);
+        } catch (requestError) {
+            if (requestError.status === 401) {
+                onSignOut();
+                return;
+            }
+            setError(requestError.message);
+        } finally {
+            setSaving(false);
+        }
+    }
+
+    async function copyInvitation() {
+        setError("");
+        try {
+            await navigator.clipboard.writeText(invitationUrl);
+            setCopied(true);
+        } catch {
+            setError("Copy is unavailable in this browser. Select and copy the invitation link.");
+        }
+    }
+
+    return (
+        <div className="dialog-backdrop" role="presentation" onMouseDown={(event) => {
+            if (event.target === event.currentTarget) onClose();
+        }}>
+            <section className="user-dialog" role="dialog" aria-modal="true" aria-labelledby="create-invitation-title">
+                <div className="dialog-heading">
+                    <span className="dialog-icon"><Link2 size={19} /></span>
+                    <button className="dialog-close" type="button" onClick={onClose} aria-label="Close dialog">×</button>
+                    <span className="section-eyebrow">PEOPLE &amp; ACCESS</span>
+                    <h2 id="create-invitation-title">Invite a new user</h2>
+                    <p>Create a private, single-use registration link for a specific email address.</p>
+                </div>
+                {invitationUrl ? (
+                    <div className="user-form invitation-created">
+                        <div className="invitation-summary">
+                            <strong>Invitation ready</strong>
+                            <span>Send this link only to {email}. It expires in 24 hours and can be used once.</span>
+                        </div>
+                        <label className="form-grid invitation-link-label">
+                            Registration link
+                            <input readOnly value={invitationUrl} onFocus={(event) => event.target.select()} />
+                        </label>
+                        {error && <p className="form-error" role="alert">{error}</p>}
+                        <div className="dialog-actions">
+                            <button className="button-secondary" type="button" onClick={onClose}>Done</button>
+                            <button className="button-primary" type="button" onClick={copyInvitation}>
+                                <Copy size={15} />{copied ? "Copied" : "Copy link"}
+                            </button>
+                        </div>
+                    </div>
+                ) : (
+                    <form className="user-form" onSubmit={submit}>
+                        <div className="form-grid">
+                            <label>Email address<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} maxLength="150" autoComplete="email" required /></label>
+                            <label>Role<select value={role} onChange={(event) => setRole(event.target.value)}>
+                                <option value="farmer">Farmer</option>
+                                <option value="officer">Agricultural officer</option>
+                                <option value="admin">Administrator</option>
+                            </select></label>
+                        </div>
+                        <p className="invitation-note">The invited person must register using this email. Farmers will also provide their phone number and farm location.</p>
+                        {error && <p className="form-error" role="alert">{error}</p>}
+                        <div className="dialog-actions">
+                            <button className="button-secondary" type="button" onClick={onClose}>Cancel</button>
+                            <button className="button-primary" type="submit" disabled={saving}>{saving ? "Creating…" : "Create invitation"}</button>
+                        </div>
+                    </form>
+                )}
+            </section>
+        </div>
+    );
+}
+
 export default function DashboardPage({ user, theme, onToggleTheme, onSignOut, onUserUpdate }) {
     const role = user.role;
     const content = roleContent[role];
@@ -198,6 +293,7 @@ export default function DashboardPage({ user, theme, onToggleTheme, onSignOut, o
     const [error, setError] = useState("");
     const [searchTerm, setSearchTerm] = useState("");
     const [showCreateUser, setShowCreateUser] = useState(false);
+    const [showCreateInvitation, setShowCreateInvitation] = useState(false);
 
     async function loadUsers() {
         if (role !== "admin") return;
@@ -572,7 +668,10 @@ export default function DashboardPage({ user, theme, onToggleTheme, onSignOut, o
                         <section className="surface-card data-card" id="user-management">
                             <div className="card-heading">
                                 <div><h2>User management</h2><p>Review accounts and their workspace roles</p></div>
-                                <button className="button-secondary button-compact" onClick={() => setShowCreateUser(true)}><UserRoundPlus size={16} />Add user</button>
+                                <div className="card-heading-actions">
+                                    <button className="button-secondary button-compact" onClick={() => setShowCreateInvitation(true)}><Link2 size={15} />Invite user</button>
+                                    <button className="button-secondary button-compact" onClick={() => setShowCreateUser(true)}><UserRoundPlus size={16} />Add user</button>
+                                </div>
                             </div>
                             <DataTable
                                 columns={[
@@ -593,6 +692,7 @@ export default function DashboardPage({ user, theme, onToggleTheme, onSignOut, o
             )}
 
             {showCreateUser && <CreateUserDialog onClose={() => setShowCreateUser(false)} onCreated={refreshDashboard} onSignOut={onSignOut} />}
+            {showCreateInvitation && <CreateInvitationDialog onClose={() => setShowCreateInvitation(false)} onSignOut={onSignOut} />}
         </DashboardLayout>
     );
 }

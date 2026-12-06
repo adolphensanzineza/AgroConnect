@@ -82,7 +82,7 @@ app.use((req, res, next) => {
 });
 
 // Start server
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3101;
 
 app.listen(PORT, () => {
     console.log(`AgroConnect server running at http://localhost:${PORT}`);

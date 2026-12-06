@@ -2,6 +2,7 @@ import React, { lazy, Suspense, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { apiRequest, dashboardPath } from "./api.js";
 import LoginPage from "./pages/LoginPage.jsx";
+import RegisterPage from "./pages/RegisterPage.jsx";
 
 const DashboardPage = lazy(() => import("./pages/DashboardPage.jsx"));
 
@@ -68,6 +69,12 @@ export default function App() {
                         element={user
                             ? <Navigate to={dashboardPath(user.role)} replace />
                             : <LoginPage theme={theme} onToggleTheme={toggleTheme} onSignIn={signIn} />}
+                    />
+                    <Route
+                        path="/register"
+                        element={user
+                            ? <Navigate to={dashboardPath(user.role)} replace />
+                            : <RegisterPage theme={theme} onToggleTheme={toggleTheme} />}
                     />
                     {["admin", "farmer", "officer"].map((role) => (
                         <Route

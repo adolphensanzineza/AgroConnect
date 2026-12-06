@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { ArrowRight, Eye, EyeOff, Leaf, LockKeyhole, Mail, Moon, ShieldCheck, Sprout, Sun } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export default function LoginPage({ theme, onToggleTheme, onSignIn }) {
     const [email, setEmail] = useState("");
@@ -106,7 +107,7 @@ export default function LoginPage({ theme, onToggleTheme, onSignIn }) {
                             {!submitting && <ArrowRight size={17} />}
                         </button>
                     </form>
-                    <p className="account-help">Need access? <span>Contact your AgroConnect administrator.</span></p>
+                    <p className="account-help">Have an invitation? <Link to="/register">Register for access</Link></p>
                 </div>
                 <footer className="login-panel-footer"><span>© AgroConnect</span><span>Growing together</span></footer>
             </section>

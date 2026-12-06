@@ -4,9 +4,10 @@
   "description": "AgroConnect Smart Agricultural Management System",
   "main": "src/server.js",
   "scripts": {
-    "start": "npm run build && node src/server.js",
+    "start": "npm run build && npm run db:migrate && node src/server.js",
     "dev": "nodemon src/server.js",
     "test": "node --test",
+    "db:migrate": "node scripts/migrate-registration-invites.js",
     "seed:admin": "node scripts/create-users.js",
     "client:dev": "vite --config vite.config.js",
     "build": "vite build --config vite.config.js"
@@ -27,7 +28,8 @@
     "recharts": "^3.11.3"
   },
   "allowScripts": {
-    "bcrypt@6.0.0": true
+    "bcrypt@6.0.0": true,
+    "esbuild@0.25.12": true
   },
   "devDependencies": {
     "nodemon": "^3.1.14",

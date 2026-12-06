@@ -225,8 +225,20 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .login-submit { display: flex; width: 100%; height: 44px; align-items: center; justify-content: center; gap: 9px; margin-top: 17px; border: 0; border-radius: 7px; background: #1b4932; color: white; font-size: 11px; font-weight: 650; transition: background .15s ease,transform .15s ease; }
 .login-submit:hover { transform: translateY(-1px); background: #143b28; }
 .login-submit:disabled { cursor: wait; opacity: .7; transform: none; }
-.account-help { margin: 22px 0 0; color: #8c968e; font-size: 9px; text-align: center; }
+.account-help { display: flex; align-items: center; justify-content: center; gap: 5px; margin: 22px 0 0; color: #8c968e; font-size: 9px; text-align: center; }
 .account-help span { color: #4b5c4e; font-weight: 600; }
+.account-help a { color: #397348; font-weight: 650; }
+.registration-success { display: grid; justify-items: center; padding: 22px; border: 1px solid #dcebd7; border-radius: 10px; background: #f5faf2; color: #2f7040; text-align: center; }
+.registration-success strong { margin-top: 9px; color: #2c4933; font-size: 15px; }
+.registration-success p { margin: 6px 0 0; color: #78877b; font-size: 11px; line-height: 1.6; }
+.invitation-summary { display: grid; gap: 5px; margin-bottom: 18px; padding: 12px 13px; border: 1px solid #e1eadc; border-radius: 8px; background: #f7faf4; }
+.invitation-summary strong { color: #345b3a; font-size: 11px; }
+.invitation-summary span { color: #78847a; font-size: 10px; line-height: 1.5; overflow-wrap: anywhere; }
+.invitation-created { padding-top: 20px; }
+.invitation-link-label { gap: 7px; color: #3d4d42; font-size: 11px; font-weight: 650; }
+.invitation-link-label input { width: 100%; min-width: 0; padding: 10px; border: 1px solid #e1e8df; border-radius: 7px; background: #f8faf7; color: #526457; font-size: 11px; }
+.invitation-note { margin: 12px 0 0; color: #7e8a80; font-size: 10px; line-height: 1.55; }
+.card-heading-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .login-panel-footer { display: flex; justify-content: space-between; gap: 12px; color: #9aa39b; font-size: 8px; }
 
 @media (max-width: 1100px) {
@@ -457,6 +469,16 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 [data-theme="dark"] .login-intro,
 [data-theme="dark"] .account-help { color: #a2b0a4; }
 [data-theme="dark"] .account-help span { color: #d0ddcf; }
+[data-theme="dark"] .account-help a { color: #9bc894; }
+[data-theme="dark"] .registration-success { border-color: #3b5740; background: #1b2b1f; }
+[data-theme="dark"] .registration-success strong { color: #d5e7d4; }
+[data-theme="dark"] .registration-success p,
+[data-theme="dark"] .invitation-summary span,
+[data-theme="dark"] .invitation-note { color: #a4b2a5; }
+[data-theme="dark"] .invitation-summary { border-color: #3b4e3d; background: #1b281d; }
+[data-theme="dark"] .invitation-summary strong { color: #c0d8bc; }
+[data-theme="dark"] .invitation-link-label { color: #d0ddd1; }
+[data-theme="dark"] .invitation-link-label input { border-color: #3a4a3d; background: #19241c; color: #e0e9e1; }
 [data-theme="dark"] .login-form-wrap .form-label { color: #d0ddd1; }
 [data-theme="dark"] .login-input {
     border-color: #3a4a3d;
@@ -561,6 +583,8 @@ a, a:visited, a:hover, a:focus { text-decoration: none; }
     .hero-action { min-height: 38px; }
     .stat-card { min-height: 145px; }
     .card-heading { min-height: 72px; }
+    .card-heading-actions { justify-content: flex-end; }
+    .card-heading-actions .button-compact { padding-right: 9px; padding-left: 9px; }
 }
 @media (max-width: 430px) {
     .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -568,6 +592,8 @@ a, a:visited, a:hover, a:focus { text-decoration: none; }
     .hero-action { padding: 0 8px; font-size: 10px; }
     .stat-value { font-size: 28px; }
     .dashboard-table { min-width: 600px; }
+    .card-heading { align-items: flex-start; flex-wrap: wrap; gap: 10px; }
+    .card-heading-actions { width: 100%; justify-content: flex-start; }
 }
 
 .dashboard-table {

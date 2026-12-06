@@ -1,0 +1,67 @@
+
+services:
+  db:
+    image: mysql:8.4
+    container_name: agroconnect-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-agroconnect}
+      MYSQL_USER: agroconnect_app
+      MYSQL_PASSWORD: ${AGROCONNECT_DB_PASSWORD:?Set password in .env}
+      MYSQL_ROOT_PASSWORD: ${AGROCONNECT_MYSQL_ROOT_PASSWORD:?Set root password in .env}
+    volumes:
+      - agroconnect_mysql_data:/var/lib/mysql
+      - ./database/agroconnect.sql:/docker-entrypoint-initdb.d/01-agroconnect.sql:ro
+    networks:
+      - agroconnect-network
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - mysqladmin ping --host=127.0.0.1 --user=root --password="$${MYSQL_ROOT_PASSWORD}" --silent
+      interval: 5s
+      timeout: 10s
+      retries: 20
+      start_period: 30s
+
+  agroconnect:
+    image: agroconnect:latest
+    container_name: agroconnect-container
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "3101:3101"
+    environment:
+      NODE_ENV: production
+      PORT: 3101
+      DB_HOST: db
+      DB_USER: agroconnect_app
+      DB_PASSWORD: ${AGROCONNECT_DB_PASSWORD:?Set password in .env}
+      DB_NAME: ${DB_NAME:-agroconnect}
+      DB_ALLOW_PUBLIC_KEY_RETRIEVAL: "true"
+    networks:
+      - agroconnect-network
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3101').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  agroconnect_mysql_data:
+
+networks:
+  agroconnect-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 192.168.65.0/24
+

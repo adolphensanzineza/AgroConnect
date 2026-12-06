@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+
+metadata:
+  name: agroconnect-config
+
+data:
+  PORT: "3101"
+  NODE_ENV: "production"
+  DB_HOST: "agroconnect-db-service"
+  DB_PORT: "3306"
